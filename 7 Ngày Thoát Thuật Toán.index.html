@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7 Ngày Thoát Thuật Toán</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#fff3b0;--card:#ffffff;--ink:#111111;--a:#ff5ca8;--b:#38d6a0;--c:#5b8cff;--warn:#ff5a3c;--muted:#5a5a5a;--sh:#111;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1b1a2e;--card:#2a2847;--ink:#f6f2ff;--a:#ff5ca8;--b:#38d6a0;--c:#7aa2ff;--warn:#ff6e52;--muted:#b9b3d6;--sh:#000}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1b1a2e;--card:#2a2847;--ink:#f6f2ff;--muted:#b9b3d6;--sh:#000;--c:#7aa2ff;--warn:#ff6e52}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.5;
+background-image:linear-gradient(var(--ink) 1px,transparent 1px),linear-gradient(90deg,var(--ink) 1px,transparent 1px);background-size:32px 32px;background-blend-mode:soft-light}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+h1,h2,h3,.px{font-family:Silkscreen,"Courier New",monospace;margin:0}
+.box{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--sh);padding:16px;margin-bottom:20px}
+header.box{background:var(--a);color:#111}
+h1{font-size:clamp(26px,7vw,44px);line-height:1.05}
+.sub{margin:8px 0 0;font-weight:600}
+.rule{margin-top:12px;background:#fff;color:#111;border:3px solid #111;padding:8px 12px;font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.badge{font-size:44px;line-height:1;border:3px solid var(--ink);background:var(--b);padding:8px 12px;box-shadow:4px 4px 0 var(--sh)}
+.grow{flex:1;min-width:200px}
+.bar{height:26px;border:3px solid var(--ink);background:var(--card);position:relative;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--b);transition:width .4s steps(10)}
+.bar.xp i{background:var(--c)}
+.bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 12px Silkscreen,monospace;color:#111;mix-blend-mode:normal}
+.lbl{font:700 12px Silkscreen,monospace;margin:8px 0 4px}
+.muted{color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px}
+.tab{font:700 14px Silkscreen,monospace;border:3px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--sh);flex:0 0 auto}
+.tab.on{background:var(--c);color:#111}
+.tab.done{background:var(--b);color:#111}
+.tab.lock{opacity:.5}
+button{font-family:inherit}
+.btn{font:700 14px Silkscreen,monospace;border:3px solid var(--ink);background:var(--b);color:#111;padding:10px 16px;cursor:pointer;box-shadow:4px 4px 0 var(--sh)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sh)}
+.btn.pink{background:var(--a)} .btn.red{background:var(--warn)} .btn.blue{background:var(--c)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--c);outline-offset:2px}
+.task{display:flex;gap:10px;align-items:flex-start;border:3px solid var(--ink);padding:10px;margin:10px 0;cursor:pointer;background:var(--card)}
+.task input{width:24px;height:24px;margin-top:2px;accent-color:#38d6a0;flex:0 0 auto}
+.task b{font-family:Silkscreen,monospace;font-size:12px;display:block}
+.reward{display:inline-block;background:var(--a);color:#111;border:3px solid var(--ink);padding:2px 8px;font:700 12px Silkscreen,monospace}
+textarea,input[type=text]{width:100%;border:3px solid var(--ink);background:var(--card);color:var(--ink);padding:10px;font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:3px solid var(--ink);padding:6px 10px;background:var(--b);color:#111;font-weight:600;display:flex;gap:8px;align-items:center}
+.chip button{border:0;background:none;font-weight:800;cursor:pointer;color:#111}
+.penalty{border:3px dashed var(--warn);padding:12px;margin-top:12px;font-weight:600;min-height:52px}
+.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.rank{border:3px solid var(--ink);padding:10px;opacity:.55;background:var(--card)}
+.rank.on{opacity:1;background:var(--b);color:#111}
+.rank.cur{background:var(--a);color:#111}
+#panic{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;font-size:15px;padding:14px 18px}
+dialog{border:4px solid var(--ink);box-shadow:8px 8px 0 var(--sh);background:var(--card);color:var(--ink);max-width:520px;width:calc(100% - 32px);padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.rs{display:block;width:100%;text-align:left;margin:8px 0}
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font:700 13px Silkscreen,monospace;z-index:30;display:none;max-width:90%;text-align:center}
+.card7{background:var(--c);color:#111;text-align:center}
+.hit{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.hit{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast" role="status"></div>
+<div class="wrap">
+<header class="box">
+  <h1>7 Ngày Thoát Thuật Toán</h1>
+  <p class="sub">Hội Bạn Thân Chống Brainrot — Phiên bản Học Sinh Lớp 10</p>
+  <div class="rule">Được phép nhắn tin Zalo/Messenger hỏi bài tập nhóm. Cấm tuyệt đối lướt TikTok, Reels, Shorts và lướt Newsfeed vô thức.</div>
+</header>
+
+<section class="box" id="stats">
+  <div class="row">
+    <div class="badge" id="badge">🧟‍♂️</div>
+    <div class="grow">
+      <h2 id="rankTitle" style="font-size:20px"></h2>
+      <p class="muted" id="rankDesc" style="margin:4px 0 0"></p>
+    </div>
+    <button class="btn red" id="slip">Mình lỡ lướt rồi</button>
+  </div>
+  <div class="lbl">Máu tập trung</div>
+  <div class="bar"><i id="hpBar"></i><span id="hpTxt"></span></div>
+  <div class="lbl">Điểm tập trung tích lũy</div>
+  <div class="bar xp"><i id="xpBar"></i><span id="xpTxt"></span></div>
+</section>
+
+<nav class="tabs" id="tabs" aria-label="Chọn ngày"></nav>
+
+<section class="box" id="day"></section>
+
+<section class="box">
+  <h2 style="font-size:18px">Cấp bậc</h2>
+  <div class="ranks" id="ranks" style="margin-top:12px"></div>
+</section>
+
+<section class="box">
+  <h2 style="font-size:18px">Hội bạn thân (tối đa 5 người)</h2>
+  <div class="chips" id="members"></div>
+  <div class="row"><div class="grow"><input type="text" id="memName" placeholder="Tên bạn trong nhóm" maxlength="20"></div><button class="btn blue" id="addMem">Thêm bạn</button></div>
+  <p class="muted">Cả nhóm cùng hoàn thành một ngày sẽ nhận thêm <b>+15 điểm tập trung</b>. Nhớ tích vào ô “Cả nhóm cùng hoàn thành” ở mỗi màn.</p>
+  <div class="row"><button class="btn pink" id="spin">Có đứa phá luật — quay hình phạt</button></div>
+  <div class="penalty" id="penalty">Hình phạt sẽ hiện ở đây.</div>
+</section>
+
+<section class="box" id="final" hidden></section>
+
+<div class="row" style="justify-content:center;margin-bottom:80px"><button class="btn" id="reset" style="background:var(--card)">Chơi lại từ đầu</button></div>
+</div>
+
+<button class="btn pink" id="panic">🚨 Nút cứu hộ</button>
+<dialog id="dlg"><h2 style="font-size:18px">Đang muốn mở app à? Chọn tình huống</h2><div id="dlgBody"></div><div class="row" style="margin-top:12px"><button class="btn" id="dlgClose">Đóng</button></div></dialog>
+
+<script>
+const DAYS=[
+{day:1,name:"Màn 1: Cắt Đứt Cám Dỗ",story:"Thuật toán đang giữ chân bạn bằng những video 15 giây vô nghĩa. Hãy giấu vũ khí của nó đi!",rule:"Ẩn icon TikTok/Instagram/Facebook khỏi màn hình chính và tắt toàn bộ thông báo giải trí.",quest:"Nói chuyện trực tiếp với ít nhất 2 bạn cùng lớp trong giờ ra chơi thay vì cúi mặt bấm điện thoại.",hp:10,q:"Hôm nay ngón tay bạn có tự động bấm nhầm vào chỗ cũ của app không?"},
+{day:2,name:"Màn 2: Khoảng Lặng Giờ Học",story:"Não bộ lớp 10 cần không gian để nạp kiến thức mới thay vì nhồi nhét drama mạng.",rule:"Không cầm điện thoại trong suốt các giờ ra chơi ở trường (trừ lúc gọi người nhà).",quest:"Chơi một trò vận động nhẹ ở sân trường hoặc đi dạo quanh hành lang hít thở 10 phút.",hp:15,q:"Cảm giác quan sát sân trường bằng mắt thường thay vì qua màn hình thế nào?"},
+{day:3,name:"Màn 3: Bàn Học Không Tiếng Ting",story:"Một tiếng thông báo có thể làm mất 15 phút tập trung. Hãy bật chế độ tàng hình!",rule:"Để điện thoại ở phòng khác hoặc bật Chế độ Tập trung (Focus Mode) trong 60 phút học bài buổi tối.",quest:"Hoàn thành xong một bài tập khó hoặc đọc 10 trang truyện/sách giấy không ngắt quãng.",hp:15,q:"Bạn thấy tốc độ làm bài tập tối nay nhanh hơn bình thường bao nhiêu phần trăm?"},
+{day:4,name:"Màn 4: Dọn Rác Tâm Trí",story:"Đã đi được nửa chặng đường! Đây là lúc cơn FOMO (sợ bỏ lỡ trend) tấn công mạnh nhất.",rule:"Chỉ được mở mạng xã hội trên trình duyệt web (nếu thực sự cần tìm tài liệu), tuyệt đối không mở app.",quest:"Viết ra giấy 3 điều khiến bạn vui trong tuần này mà không liên quan đến mạng xã hội.",hp:15,q:"Có trend nào hôm nay làm bạn tò mò muốn lướt xem không?"},
+{day:5,name:"Màn 5: Kẻ Săn Dopamine Tự Nhiên",story:"Não của bạn bắt đầu quen với nhịp sống chậm và sâu hơn.",rule:"Không dùng điện thoại 45 phút trước khi đi ngủ.",quest:"Nghe trọn vẹn 1 album nhạc không nhìn màn hình, vẽ nguệch ngoạc hoặc dọn lại góc học tập.",hp:15,q:"Sáng hôm sau thức dậy bạn thấy đầu óc nhẹ hơn chưa?"},
+{day:6,name:"Màn 6: Thử Thách Đồng Đội",story:"Sức mạnh thật sự nằm ở những kết nối ngoài đời thực cùng hội bạn thân.",rule:"Cất toàn bộ điện thoại vào cặp/túi khi đi ăn vặt hoặc tụ tập cùng nhóm bạn.",quest:"Tụ tập cùng hội bạn lớp 10 (ăn vặt cổng trường, đạp xe, hoặc học nhóm) mà không ai mở điện thoại trừ lúc chụp 1 tấm ảnh kỷ niệm.",hp:15,q:"Cuộc trò chuyện trực tiếp hôm nay có vui hơn việc gửi meme cho nhau không?"},
+{day:7,name:"Màn 7: Trùm Cuối Tỉnh Táo",story:"Chúc mừng bạn đã chạm ngưỡng thoát khỏi ma trận thuật toán!",rule:"Tự thiết lập giới hạn thời gian dùng mạng xã hội cho tuần tiếp theo (gợi ý: tối đa 45 phút/ngày).",quest:"Tổng kết hành trình 7 ngày, xuất thẻ thành tích và gửi lời nhắn động viên cho đồng đội.",hp:15,q:"Bạn muốn giữ thói quen tốt nào nhất sau 7 ngày này?"}];
+const RANKS=[
+{min:0,t:"Nô Lệ Thuật Toán",b:"🧟‍♂️",d:"Ngón cái hoạt động nhanh hơn não bộ, mở app theo phản xạ vô điều kiện."},
+{min:2,t:"Tập Sự Tỉnh Táo",b:"🛡️",d:"Đã nhận ra bẫy dopamine và bắt đầu kiểm soát được thời gian rảnh."},
+{min:5,t:"Chiến Thần Tập Trung",b:"⚔️",d:"Học bài không cần mở tab phụ, giờ ra chơi biết nói chuyện với người thật."},
+{min:7,t:"Chúa Tể Ngoài Đời Thực",b:"👑",d:"Miễn nhiễm với brainrot, làm chủ thời gian và sẵn sàng truyền bí kíp cho cả lớp."}];
+const PEN=["Bao cả nhóm mỗi đứa 1 ly trà sữa trân châu đường đen.","Đổi avatar nhóm thành ảnh dìm hàng trong 48 giờ.","Chép giúp cả nhóm phần tóm tắt bài học môn khó nhất tuần tới.","Quay clip nhảy một điệu trend bất kỳ gửi vào group chat (không đăng công khai)."];
+const RESCUE=[
+{l:"Đang chán quá, tay tự mở app!",t:"Thử thách 60 giây giữ não",i:"Đứng dậy vươn vai, uống 1 ngụm nước lớn và hít sâu 4 giây - giữ 4 giây - thở ra 6 giây trong 4 lần.",timer:60},
+{l:"Sợ tối mai lên lớp không hiểu tụi bạn nói gì!",t:"Liều thuốc chống FOMO",i:"90% video trend hôm nay sẽ bị lãng quên sau 3 ngày. Ngày mai lên lớp hỏi trực tiếp bạn bạn kể lại còn vui hơn tự lướt!"},
+{l:"Học bài căng thẳng quá muốn giải trí 5 phút!",t:"Đổi kênh giải trí không màn hình",i:"Đặt hẹn giờ 5 phút: gập máy lại, nhắm mắt nghỉ ngơi hoặc ra ban công nhìn xa để mắt được thư giãn thật sự.",timer:300}];
+RESCUE[1].i=RESCUE[1].i.replace("bạn bạn","bạn bè");
+const KEY="thoat-tt-v1";
+const fresh=()=>({hp:100,xp:0,done:{},ticks:{},notes:{},group:{},members:[],cur:1});
+let S=fresh();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const doneCount=()=>Object.keys(S.done).length;
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2600)}
+const maxXP=DAYS.reduce((a,d)=>a+d.hp,0)+DAYS.length*15;
+
+function render(){
+  const n=doneCount();
+  let r=RANKS[0];RANKS.forEach(x=>{if(n>=x.min)r=x});
+  $("badge").textContent=r.b;$("rankTitle").textContent=r.t;$("rankDesc").textContent=r.d;
+  $("hpBar").style.width=S.hp+"%";$("hpTxt").textContent=S.hp+" / 100";
+  $("xpBar").style.width=Math.min(100,S.xp/maxXP*100)+"%";$("xpTxt").textContent=S.xp+" điểm · "+n+"/7 ngày";
+  $("ranks").innerHTML=RANKS.map(x=>`<div class="rank ${n>=x.min?"on":""} ${x===r?"cur":""}"><div style="font-size:28px">${x.b}</div><b class="px" style="font-size:12px">${x.t}</b><div style="font-size:13px">Từ ngày ${x.min}</div></div>`).join("");
+  $("tabs").innerHTML=DAYS.map(d=>{const dn=S.done[d.day],lock=d.day>1&&!S.done[d.day-1]&&!dn;
+    return `<button class="tab ${S.cur===d.day?"on":""} ${dn?"done":""} ${lock?"lock":""}" data-d="${d.day}" ${lock?'aria-disabled="true"':""}>${dn?"✔ ":""}Ngày ${d.day}</button>`}).join("");
+  $("tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(d>1&&!S.done[d-1]&&!S.done[d]){toast("Hoàn thành ngày "+(d-1)+" trước đã!");return}S.cur=d;save();render()});
+  renderDay();
+  $("members").innerHTML=S.members.length?S.members.map((m,i)=>`<span class="chip">🎮 ${esc(m)}<button data-i="${i}" aria-label="Xóa ${esc(m)}">✕</button></span>`).join(""):'<span class="muted">Chưa có ai. Thêm bạn thân vào hội nhé.</span>';
+  $("members").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.members.splice(+b.dataset.i,1);save();render()});
+  $("addMem").disabled=S.members.length>=5;
+  const f=$("final");f.hidden=n<7;
+  if(n>=7)f.innerHTML=`<div class="card7 box" style="margin:0"><div style="font-size:56px">👑</div><h2 style="font-size:22px">Thẻ thành tích</h2><p style="font-weight:800;font-size:18px">Chúa Tể Ngoài Đời Thực</p><p>Hoàn thành 7/7 màn · ${S.xp} điểm tập trung · Máu còn ${S.hp}/100</p><p>${S.members.length?"Đồng đội: "+S.members.map(esc).join(", "):"Hãy rủ thêm bạn thân vào hội!"}</p><p>Nhớ đặt giới hạn mạng xã hội tối đa 45 phút/ngày cho tuần tới.</p></div>`;
+}
+function renderDay(){
+  const d=DAYS[S.cur-1],tk=S.ticks[d.day]||{},dn=!!S.done[d.day];
+  const ok=tk.rule&&tk.quest;
+  $("day").innerHTML=`<h2 style="font-size:20px">${d.name}</h2><p>${d.story}</p>
+  <label class="task"><input type="checkbox" data-k="rule" ${tk.rule?"checked":""} ${dn?"disabled":""}><span><b>Luật số</b>${d.rule}</span></label>
+  <label class="task"><input type="checkbox" data-k="quest" ${tk.quest?"checked":""} ${dn?"disabled":""}><span><b>Nhiệm vụ ngoài đời</b>${d.quest}</span></label>
+  <div class="lbl">Check-in: ${d.q}</div>
+  <textarea rows="2" id="note" placeholder="Viết vài dòng cho mình..." ${dn?"disabled":""}>${esc(S.notes[d.day]||"")}</textarea>
+  <label class="task" style="margin-top:12px"><input type="checkbox" id="grp" ${S.group[d.day]?"checked":""} ${dn?"disabled":""}><span><b>Cả nhóm cùng hoàn thành</b>Tích nếu cả hội đều qua màn này (+15 điểm thưởng nhóm).</span></label>
+  <div class="row" style="margin-top:12px"><span class="reward">+${d.hp} máu</span>
+  <button class="btn" id="fin" ${dn||!ok?"disabled":""}>${dn?"Đã qua màn ✔":"Hoàn thành màn"}</button></div>`;
+  $("day").querySelectorAll("[data-k]").forEach(c=>c.onchange=()=>{S.ticks[d.day]=Object.assign({},S.ticks[d.day],{[c.dataset.k]:c.checked});save();renderDay()});
+  const nt=$("note");if(nt)nt.oninput=()=>{S.notes[d.day]=nt.value;save()};
+  const g=$("grp");if(g)g.onchange=()=>{S.group[d.day]=g.checked;save()};
+  const fin=$("fin");if(fin)fin.onclick=()=>{
+    S.done[d.day]=true;S.hp=Math.min(100,S.hp+d.hp);S.xp+=d.hp+(S.group[d.day]?15:0);
+    if(S.cur<7)S.cur++;save();render();toast("Qua màn! +"+d.hp+" máu"+(S.group[d.day]?" · +15 thưởng nhóm":""));window.scrollTo({top:0,behavior:"smooth"})};
+}
+$("addMem").onclick=()=>{const v=$("memName").value.trim();if(!v)return;if(S.members.length>=5)return;S.members.push(v);$("memName").value="";save();render()};
+$("memName").onkeydown=e=>{if(e.key==="Enter")$("addMem").click()};
+function penalty(){$("penalty").textContent="🎲 "+PEN[Math.floor(Math.random()*PEN.length)]}
+$("spin").onclick=penalty;
+$("slip").onclick=()=>{S.hp=Math.max(0,S.hp-20);save();render();$("stats").classList.remove("hit");void $("stats").offsetWidth;$("stats").classList.add("hit");penalty();toast("Mất 20 máu. Lên mạng một lần, nhớ lại luật nhé!")};
+$("reset").onclick=()=>{if(confirm("Xóa toàn bộ tiến trình và chơi lại?")){S=fresh();save();render()}};
+// panic
+let tmr=null;
+function panic(){
+  $("dlgBody").innerHTML=RESCUE.map((r,i)=>`<button class="btn rs ${["pink","blue",""][i]}" data-i="${i}">${r.l}</button>`).join("");
+  $("dlgBody").querySelectorAll("button").forEach(b=>b.onclick=()=>showRescue(+b.dataset.i));
+  $("dlg").showModal();
+}
+function showRescue(i){
+  const r=RESCUE[i];clearInterval(tmr);
+  $("dlgBody").innerHTML=`<h3 style="font-size:16px;margin-bottom:8px">${r.t}</h3><p>${r.i}</p>${r.timer?'<div class="px" id="cd" style="font-size:34px;margin:8px 0"></div><button class="btn blue" id="go">Bắt đầu đếm giờ</button>':""}<div style="margin-top:10px"><button class="btn" id="back">Chọn tình huống khác</button></div>`;
+  $("back").onclick=()=>{clearInterval(tmr);panic()};
+  if(r.timer){const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");$("cd").textContent=fmt(r.timer);
+    $("go").onclick=()=>{let s=r.timer;$("go").disabled=true;tmr=setInterval(()=>{s--;$("cd").textContent=fmt(s);if(s<=0){clearInterval(tmr);$("cd").textContent="Xong rồi!"}},1000)}}
+}
+$("panic").onclick=panic;
+$("dlgClose").onclick=()=>{clearInterval(tmr);$("dlg").close()};
+render();
+</script>
+</body>
+</html>
